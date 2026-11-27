@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Valexi Resource Hub · 视频配套资源下载</title>
+  <meta name="description" content="Valexi Resource Hub 收录小红书、B 站视频中提到的配套资源，通过评论区链接即可直接查看对应资源的下载信息。">
+  <meta name="theme-color" content="#0B0D12">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+
+  <!-- Open Graph：静态标签仅作为兜底，详情页会由 JS 动态更新 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Valexi Resource Hub">
+  <meta property="og:title" content="Valexi Resource Hub · 视频配套资源下载">
+  <meta property="og:description" content="小红书 / B 站视频配套资源集中下载，评论区链接直达对应资源。">
+  <meta property="og:image" content="assets/images/og-cover.jpg">
+  <meta property="og:url" content="https://valexi-dev.github.io/ResourceHub/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./" data-route aria-label="返回 Valexi Resource Hub 首页">
+        <img class="brand__logo" src="assets/images/logo.svg" alt="" width="34" height="34">
+        <span class="brand__text">
+          <span class="brand__name">Valexi Resource Hub</span>
+          <span class="brand__tagline">视频配套资源导航</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="./" data-route>首页</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container site-main" id="main">
+    <div id="app" class="app" aria-busy="true" aria-live="polite">
+      <!-- JS 渲染区域；下面的静态内容在脚本加载前提供基础占位 -->
+      <div class="boot">
+        <span class="boot__spinner" aria-hidden="true"></span>
+        <p class="boot__text">正在载入资源信息…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="assets/images/logo.svg" alt="" width="22" height="22" loading="lazy">
+        <span>Valexi Resource Hub</span>
+      </div>
+      <p class="site-footer__note">
+        资源信息由站长维护，下载内容托管于第三方网盘。请遵守相关法律法规与平台规则。
+      </p>
+      <p class="site-footer__meta">
+        <span>© <span id="footer-year">2026</span> Valexi</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <a href="https://valexi-dev.github.io/ResourceHub/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">
+      <strong>需要启用 JavaScript</strong>
+      <p>本网站依赖 JavaScript 读取资源数据，请在浏览器设置中启用后刷新页面。</p>
+    </div>
+  </noscript>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/resource.js"></script>
+  <script src="assets/js/router.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

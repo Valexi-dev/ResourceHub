@@ -1,0 +1,81 @@
+{
+  "resources": [
+    {
+      "id": "A001",
+      "name": "Empty Box PC/安卓/苹果三端资源",
+      "category": "游戏",
+      "cover": "assets/images/emptybox2.webp",
+      "version": "1.0.3",
+      "updateTime": "2026-11-27",
+      "platform": "Windows",
+      "language": "简体中文",
+      "fileSize": "3.28 GB",
+      "description": " ",
+      "download": {
+        "platform": "百度网盘",
+        "url": "https://pan.baidu.com/s/1H6D-Gw0ueuQWHlEtACIl7Q?pwd=kmeh",
+        "password": "kmeh",
+        "instructions": "复制提取码后前往百度网盘，打开分享链接并输入提取码即可转存下载。建议先转存到自己网盘，避免分享失效。"
+      },
+      "changelog": [
+
+      ],
+      "notes": [
+        "资源为 Windows/安卓/苹果 平台版本，解压路径请勿包含特殊字符。",
+        "如遇杀毒软件误报，请将游戏目录加入信任列表。",
+        "请勿将下载链接二次转售或用于商业用途。"
+      ],
+      "disclaimer": "本资源仅供学习与交流使用，请在下载后 24 小时内删除。请支持正版，遵守相关法律法规及资源平台的使用规则。"
+    },
+    {
+      "id": "A002",
+      "name": "Empty Box itch版剧情补丁",
+      "category": "游戏补丁",
+      "cover": "assets/images/emptybox1.webp",
+      "version": "1.0.0",
+      "updateTime": "2026-11-20",
+      "platform": "Windows",
+      "language": "简体中文",
+      "fileSize": "199 KB",
+      "description": "用于itch1.0.3版本，可以加补DLsite版独有剧情",
+      "download": {
+        "platform": "百度网盘",
+        "url": "https://pan.baidu.com/s/1mRT6DRZKILlQlADejX4EVA?pwd=p6vk",
+        "password": "p6vk",
+        "instructions": "前往百度网盘转存下载。"
+      },
+      "changelog": [],
+      "notes": [
+        "如果已经有itch1.0.3原版，只需要下载补丁即可",
+        "资源里的未删减版是已经加上补丁的版本"
+      ],
+      "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
+    },
+    {
+      "id": "C001",
+      "name": "资源发布模板",
+      "category": "设计素材",
+      "cover": "assets/images/resource-c.jpg",
+      "version": "0.9.0",
+      "updateTime": "2026-11-15",
+      "platform": "通用",
+      "language": "中文",
+      "description": "这个示例用于演示“下载链接尚未配置”和“提取码缺失”时的页面状态：下载按钮会自动隐藏，并显示暂不可下载提示。\n如果你新增资源时还没有拿到网盘链接，可以先把 download.url 留空，等链接准备好后再补充。",
+      "download": {
+        "platform": "百度网盘",
+        "url": "",
+        "password": "",
+        "instructions": "资源正在整理中，链接配置后会在此处开放下载。"
+      },
+      "changelog": [
+        "演示无下载链接时的降级展示。",
+        "演示可选字段缺失时的默认值处理。"
+      ],
+      "notes": [
+        "下载链接为空时，页面不会出现失效的下载按钮。",
+        "提取码为空时，提取码区域会自动隐藏。"
+      ],
+      "disclaimer": "示例数据仅用于演示页面能力，正式发布前请替换为你自己的资源信息。"
+    }
+  ]
+}

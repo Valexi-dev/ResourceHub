@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: max(var(--container-pad), env(safe-area-inset-left));
+}
+
+@media (min-width: 720px) {
+  :root {
+    --container-pad: 28px;
+    --header-height: 68px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --container-pad: 24px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  padding-top: var(--safe-top);
+  background: rgba(11, 13, 18, 0.78);
+  border-bottom: 1px solid var(--color-border);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+}
+
+/* --------------------------------------------------------------------------
+   Main
+   -------------------------------------------------------------------------- */
+
+.site-main {
+  position: relative;
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+@media (min-width: 720px) {
+  .site-main {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-9);
+  }
+}
+
+/* 详情页存在固定下载条时，为页面底部让出空间（移动端） */
+body.has-sticky-download .site-main {
+  padding-bottom: var(--space-9);
+}
+
+@media (max-width: 719px) {
+  body.has-sticky-download .site-footer {
+    padding-bottom: calc(var(--space-9) + 64px + var(--safe-bottom));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Home
+   -------------------------------------------------------------------------- */
+
+.hero {
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+.hero__eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.hero__title {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.hero__title em {
+  font-style: normal;
+  background: linear-gradient(100deg, var(--color-primary-hover), #C9C2FF 55%, #8FE6B0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__lead {
+  max-width: 34em;
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+}
+
+.hero__search {
+  margin-top: var(--space-5);
+}
+
+.catalog {
+  margin-top: var(--space-7);
+}
+
+.catalog__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.catalog__title {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.catalog__count {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.filters {
+  margin-bottom: var(--space-5);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 560px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 960px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Detail
+   -------------------------------------------------------------------------- */
+
+.detail {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.detail__top {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.detail__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.detail__title {
+  font-size: clamp(24px, 5.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.detail__desc {
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.detail__body {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 900px) {
+  .detail__top {
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .detail__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  margin-top: var(--space-9);
+  padding: var(--space-8) 0 calc(var(--space-7) + var(--safe-bottom));
+  border-top: 1px solid var(--color-border);
+  background: linear-gradient(180deg, rgba(20, 24, 33, 0.24), transparent 70%);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.site-footer__note {
+  max-width: 46em;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+}
+
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+.site-footer__meta a {
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.2);
+  text-underline-offset: 3px;
+}
+
+.site-footer__meta a:hover {
+  color: var(--color-text-primary);
+}
+
+.dot {
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   Sticky mobile download bar
+   -------------------------------------------------------------------------- */
+
+.sticky-download {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: none;
+  padding: 12px max(16px, env(safe-area-inset-left))
+    calc(12px + var(--safe-bottom)) max(16px, env(safe-area-inset-right));
+  background: rgba(11, 13, 18, 0.9);
+  border-top: 1px solid var(--color-border);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  visibility: hidden;
+  transform: translateY(110%);
+  transition: transform 0.28s var(--ease), visibility 0s linear 0.28s;
+}
+
+.sticky-download.is-visible {
+  visibility: visible;
+  transform: translateY(0);
+  transition: transform 0.28s var(--ease), visibility 0s;
+}
+
+@media (max-width: 719px) {
+  .sticky-download {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+}
