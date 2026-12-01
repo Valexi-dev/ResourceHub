@@ -5,7 +5,7 @@
       "name": "Empty Box PC/安卓/苹果三端资源",
       "category": "游戏",
       "cover": "assets/images/emptybox2.webp",
-      "version": "1.0.3",
+      "version": "1.0.1",
       "updateTime": "2026-11-27",
       "platform": "Windows",
       "language": "简体中文",
@@ -52,30 +52,50 @@
       "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
     },
     {
-      "id": "C001",
-      "name": "资源发布模板",
-      "category": "设计素材",
-      "cover": "assets/images/resource-c.jpg",
-      "version": "0.9.0",
-      "updateTime": "2026-11-15",
-      "platform": "通用",
+      "id": "A003",
+      "name": "Empty Box itch版1.0.3",
+      "category": "游戏",
+      "cover": "assets/images/emptybox_itch1.0.3.webp",
+      "version": "1.0.3",
+      "updateTime": "2026-12-01",
+      "platform": "Win/Mac",
       "language": "中文",
-      "description": "这个示例用于演示“下载链接尚未配置”和“提取码缺失”时的页面状态：下载按钮会自动隐藏，并显示暂不可下载提示。\n如果你新增资源时还没有拿到网盘链接，可以先把 download.url 留空，等链接准备好后再补充。",
+      "description": "itch1.0.3版，有最新增剧情，支持Win/Mac双系统",
       "download": {
         "platform": "百度网盘",
-        "url": "",
-        "password": "",
-        "instructions": "资源正在整理中，链接配置后会在此处开放下载。"
+        "url": "https://pan.baidu.com/s/166xmJ0cueg3g7-4AH4jKSg?pwd=475j",
+        "password": "475j",
+        "instructions": "前往百度网盘转存下载。"
       },
-      "changelog": [
-        "演示无下载链接时的降级展示。",
-        "演示可选字段缺失时的默认值处理。"
-      ],
+      "changelog": [],
       "notes": [
-        "下载链接为空时，页面不会出现失效的下载按钮。",
-        "提取码为空时，提取码区域会自动隐藏。"
+        "此为itch1.0.3，没有dl版的肉剧情",
+        "可以搭配dl解锁补丁食用(A002资源)"
       ],
-      "disclaimer": "示例数据仅用于演示页面能力，正式发布前请替换为你自己的资源信息。"
+      "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
+    },
+    {
+      "id": "A004",
+      "name": "Empty Box dlsite版1.0.1",
+      "category": "游戏",
+      "cover": "assets/images/emptybox_dl1.0.1.webp",
+      "version": "1.0.1",
+      "updateTime": "2026-12-01",
+      "platform": "Win",
+      "language": "中文",
+      "description": "dl 1.0.1版，没有最新剧情，但有肉剧情，只支持Win系统",
+      "download": {
+        "platform": "百度网盘",
+        "url": "https://pan.baidu.com/s/1pgfhFS0eM5MKMrR06Ojgpg?pwd=hudr 提取码:hudr",
+        "password": "hudr",
+        "instructions": "前往百度网盘转存下载。"
+      },
+      "changelog": [],
+      "notes": [
+        "此为dl1.0.1，没有itch最新版的剧情",
+        "但有dl版专属肉剧情"
+      ],
+      "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
     }
   ]
 }
