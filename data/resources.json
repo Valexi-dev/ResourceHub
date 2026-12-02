@@ -86,7 +86,7 @@
       "description": "dl 1.0.1版，没有最新剧情，但有肉剧情，只支持Win系统",
       "download": {
         "platform": "百度网盘",
-        "url": "https://pan.baidu.com/s/1pgfhFS0eM5MKMrR06Ojgpg?pwd=hudr 提取码:hudr",
+        "url": "https://pan.baidu.com/s/1pgfhFS0eM5MKMrR06Ojgpg?pwd=hudr",
         "password": "hudr",
         "instructions": "前往百度网盘转存下载。"
       },
@@ -95,6 +95,26 @@
         "此为dl1.0.1，没有itch最新版的剧情",
         "但有dl版专属肉剧情"
       ],
+      "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
+    },
+    {
+      "id": "A005",
+      "name": "转生魅魔迷宫历险记全CG存档+游戏",
+      "category": "游戏",
+      "cover": "assets/images/转生魅魔迷宫历险记.webp",
+      "version": "最新",
+      "updateTime": "2026-12-02",
+      "platform": "Win",
+      "language": "中文",
+      "description": "性转黄油",
+      "download": {
+        "platform": "百度网盘",
+        "url": "https://pan.baidu.com/s/1v5-AAc-e150lymdfMNRTCg?pwd=zv1d",
+        "password": "zv1d",
+        "instructions": "前往百度网盘转存下载。"
+      },
+      "changelog": [],
+      "notes": [],
       "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
     }
   ]
