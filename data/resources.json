@@ -116,6 +116,26 @@
       "changelog": [],
       "notes": [],
       "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
+    },
+    {
+      "id": "B001",
+      "name": "vibe大赏视频制作流程教程资料",
+      "category": "电子资料",
+      "cover": "assets/images/vibe大赏.jpg",
+      "version": "最新",
+      "updateTime": "2026-12-03",
+      "platform": "Win/Mac/Linux",
+      "language": "中文",
+      "description": "教程资料",
+      "download": {
+        "platform": "百度网盘",
+        "url": "https://pan.baidu.com/s/1dZnOUdnoEqRDgBwaXUL2HQ?pwd=wqq6",
+        "password": "wqq6",
+        "instructions": "前往百度网盘转存下载。"
+      },
+      "changelog": [],
+      "notes": [],
+      "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
     }
   ]
 }
