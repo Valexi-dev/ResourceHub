@@ -136,6 +136,26 @@
       "changelog": [],
       "notes": [],
       "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
+    },
+    {
+      "id": "A006",
+      "name": "逆转裁判123456+大逆转裁判编年史",
+      "category": "游戏",
+      "cover": "assets/images/逆转裁判.webp",
+      "version": "最新",
+      "updateTime": "2026-12-05",
+      "platform": "Win",
+      "language": "中文",
+      "description": "逆转裁判系列",
+      "download": {
+        "platform": "百度网盘",
+        "url": "https://pan.baidu.com/s/1S_RMmuGxi1hYAWrjb9INaw?pwd=kc2i",
+        "password": "kc2i",
+        "instructions": "前往百度网盘转存下载。"
+      },
+      "changelog": [],
+      "notes": [],
+      "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
     }
   ]
 }
