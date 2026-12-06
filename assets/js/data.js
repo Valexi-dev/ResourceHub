@@ -12,6 +12,7 @@
   var ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
   var DEFAULT_CATEGORY = '未分类';
   var DEFAULT_DOWNLOAD_PLATFORM = '外部网盘';
+  var DOWNLOAD_LINK_KEYS = ['xunlei', 'quark', 'uc', 'baidu'];
 
   var cache = null;
   var inflight = null;
@@ -76,6 +77,19 @@
       raw.download && typeof raw.download === 'object' && !Array.isArray(raw.download)
         ? raw.download
         : {};
+    var downloadLinksRaw =
+      downloadRaw.links &&
+      typeof downloadRaw.links === 'object' &&
+      !Array.isArray(downloadRaw.links)
+        ? downloadRaw.links
+        : {};
+    var downloadLinks = {};
+    DOWNLOAD_LINK_KEYS.forEach(function (key) {
+      downloadLinks[key] = toText(downloadLinksRaw[key], 1000);
+    });
+    if (!downloadLinks.baidu) {
+      downloadLinks.baidu = toText(downloadRaw.url, 1000);
+    }
 
     return {
       id: id,
@@ -91,6 +105,7 @@
       download: {
         platform: toText(downloadRaw.platform, 60) || DEFAULT_DOWNLOAD_PLATFORM,
         url: toText(downloadRaw.url, 1000),
+        links: downloadLinks,
         password: toText(downloadRaw.password, 40),
         instructions: toText(downloadRaw.instructions, 600)
       },

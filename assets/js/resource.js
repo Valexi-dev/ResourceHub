@@ -10,6 +10,32 @@
   var el = utils.el;
 
   var DEFAULT_COVER = 'assets/images/default-cover.jpg';
+  var DOWNLOAD_PLATFORMS = [
+    {
+      key: 'xunlei',
+      name: '迅雷云盘',
+      className: 'download-link--xunlei',
+      icon: 'assets/images/pan-xunlei.svg'
+    },
+    {
+      key: 'quark',
+      name: '夸克网盘',
+      className: 'download-link--quark',
+      icon: 'assets/images/pan-quark.svg'
+    },
+    {
+      key: 'uc',
+      name: 'UC网盘',
+      className: 'download-link--uc',
+      icon: 'assets/images/pan-uc.svg'
+    },
+    {
+      key: 'baidu',
+      name: '百度网盘',
+      className: 'download-link--baidu',
+      icon: 'assets/images/pan-baidu.svg'
+    }
+  ];
   var container = null;
   var stickyObserver = null;
   var viewState = { query: '', category: 'all' };
@@ -214,7 +240,14 @@
       resource.id,
       resource.category,
       resource.description,
-      resource.download.platform
+      resource.download.platform,
+      DOWNLOAD_PLATFORMS.filter(function (platform) {
+        return resource.download.links[platform.key];
+      })
+        .map(function (platform) {
+          return platform.name;
+        })
+        .join(' ')
     ]
       .join(' ')
       .toLowerCase();
@@ -458,7 +491,25 @@
     });
   }
 
-  function createDownloadPanel(resource, downloadUrl, hostname) {
+  function getDownloadLinks(resource) {
+    return DOWNLOAD_PLATFORMS.map(function (platform) {
+      var url = utils.toHttpUrl(resource.download.links[platform.key]);
+      return url
+        ? {
+            key: platform.key,
+            name: platform.name,
+            className: platform.className,
+            icon: platform.icon,
+            url: url,
+            hostname: utils.getHostname(url)
+          }
+        : null;
+    }).filter(function (link) {
+      return link !== null;
+    });
+  }
+
+  function createDownloadPanel(resource, downloadLinks) {
     var panel = el('section', {
       class: 'panel panel--download',
       attrs: { id: 'download', 'aria-labelledby': 'download-title' }
@@ -469,8 +520,7 @@
         class: 'panel__title',
         text: '下载资源',
         attrs: { id: 'download-title' }
-      }),
-      el('span', { class: 'badge badge--primary', text: resource.download.platform })
+      })
     ]);
     panel.appendChild(head);
 
@@ -480,7 +530,10 @@
       );
     }
 
-    if (resource.download.password) {
+    var baiduLink = downloadLinks.filter(function (link) {
+      return link.key === 'baidu';
+    })[0];
+    if (baiduLink && resource.download.password) {
       var codeNode = el('code', { class: 'code', text: resource.download.password });
       var copyButton = el(
         'button',
@@ -503,34 +556,50 @@
       );
     }
 
-    if (downloadUrl) {
-      var hintText =
-        '将在新标签页打开 ' + hostname + '。' +
-        (resource.download.password ? '请先复制上方提取码，再前往网盘输入。' : '');
-
-      var link = el(
-        'a',
-        {
-          class: 'btn btn--primary btn--lg btn--block',
-          attrs: {
-            href: downloadUrl,
-            target: '_blank',
-            rel: 'noopener noreferrer'
-          }
-        },
-        '前往 ' + resource.download.platform + ' 下载',
-        el('span', {
-          class: 'btn__external',
-          text: '↗',
-          attrs: { 'aria-hidden': 'true' }
-        })
-      );
-
+    if (downloadLinks.length) {
+      var linkCells = downloadLinks.map(function (downloadLink) {
+        return el('div', { class: 'download-link-cell' }, [
+          el(
+            'a',
+            {
+              class: 'download-link ' + downloadLink.className,
+              attrs: {
+                href: downloadLink.url,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                'aria-label':
+                  '前往' +
+                  downloadLink.name +
+                  '下载，将在新标签页打开 ' +
+                  downloadLink.hostname
+              }
+            },
+            [
+              el('img', {
+                class: 'download-link__logo',
+                attrs: {
+                  src: downloadLink.icon,
+                  alt: '',
+                  width: '20',
+                  height: '20',
+                  'aria-hidden': 'true'
+                }
+              }),
+              el('span', { text: downloadLink.name })
+            ]
+          ),
+          el('span', { class: 'download-link__host', text: downloadLink.hostname })
+        ]);
+      });
+      panel.appendChild(el('div', { class: 'download__links' }, linkCells));
       panel.appendChild(
-        el('div', { class: 'download__button-row' }, [
-          link,
-          el('p', { class: 'hint', text: hintText })
-        ])
+        el('p', {
+          class: 'hint download__hint',
+          text:
+            baiduLink && resource.download.password
+              ? '网盘链接将在新标签页打开；百度网盘请先复制上方提取码。'
+              : '网盘链接将在新标签页打开。'
+        })
       );
     } else {
       panel.appendChild(
@@ -569,7 +638,7 @@
     return panel;
   }
 
-  function createStickyBar(resource, downloadUrl, downloadPanel) {
+  function createStickyBar(resource, downloadLink, downloadPanel) {
     global.document.body.classList.add('has-sticky-download');
 
     var bar = el(
@@ -580,8 +649,10 @@
         el('span', {
           class: 'sticky-download__sub',
           text:
-            resource.download.platform +
-            (resource.download.password ? ' · 提取码 ' + resource.download.password : '')
+            downloadLink.name +
+            (downloadLink.key === 'baidu' && resource.download.password
+              ? ' · 提取码 ' + resource.download.password
+              : '')
         })
       ]),
       el(
@@ -589,7 +660,7 @@
         {
           class: 'btn btn--primary',
           attrs: {
-            href: downloadUrl,
+            href: downloadLink.url,
             target: '_blank',
             rel: 'noopener noreferrer'
           }
@@ -623,8 +694,7 @@
     resetPageState();
     viewState.query = '';
 
-    var downloadUrl = utils.toHttpUrl(resource.download.url);
-    var hostname = downloadUrl ? utils.getHostname(downloadUrl) : '';
+    var downloadLinks = getDownloadLinks(resource);
     var coverForShare = utils.toHttpUrl(resource.cover);
 
     utils.setPageMeta({
@@ -660,7 +730,7 @@
 
     var top = el('div', { class: 'detail__top' }, [cover, summary]);
 
-    var downloadPanel = createDownloadPanel(resource, downloadUrl, hostname);
+    var downloadPanel = createDownloadPanel(resource, downloadLinks);
 
     var body = el('div', { class: 'detail__body' }, [
       downloadPanel,
@@ -704,9 +774,9 @@
       actions
     ]);
 
-    if (downloadUrl) {
-      var stickyTarget = downloadPanel.querySelector('.download__button-row') || downloadPanel;
-      article.appendChild(createStickyBar(resource, downloadUrl, stickyTarget));
+    if (downloadLinks.length) {
+      var stickyTarget = downloadPanel.querySelector('.download__links') || downloadPanel;
+      article.appendChild(createStickyBar(resource, downloadLinks[0], stickyTarget));
     }
 
     mount(article);
