@@ -100,7 +100,6 @@
       description: toText(raw.description, 3000) || '这个资源暂时还没有填写介绍。',
       download: {
         links: downloadLinks,
-        password: toText(downloadRaw.password, 40),
         instructions: toText(downloadRaw.instructions, 600)
       },
       changelog: toTextList(raw.changelog, 40, 600),

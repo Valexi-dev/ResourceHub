@@ -47,11 +47,6 @@
     bottom: calc(88px + var(--safe-bottom));
   }
 
-  .copy-btn {
-    min-height: 42px;
-    padding: 0 16px;
-  }
-
   .sticky-download__info {
     display: flex;
     flex: 1;

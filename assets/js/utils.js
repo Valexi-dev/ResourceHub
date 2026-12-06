@@ -151,78 +151,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     剪贴板
-     ------------------------------------------------------------------------ */
-
-  function copyWithExecCommand(text) {
-    var textarea = global.document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', 'readonly');
-    textarea.setAttribute('aria-hidden', 'true');
-    textarea.style.position = 'fixed';
-    textarea.style.top = '0';
-    textarea.style.left = '-9999px';
-    textarea.style.opacity = '0';
-    global.document.body.appendChild(textarea);
-
-    try {
-      textarea.focus();
-      textarea.select();
-      textarea.setSelectionRange(0, textarea.value.length);
-      return global.document.execCommand('copy');
-    } catch (error) {
-      return false;
-    } finally {
-      global.document.body.removeChild(textarea);
-    }
-  }
-
-  /**
-   * 复制文本：优先 Clipboard API，失败后回退到 execCommand（兼容旧版内置浏览器）。
-   * 返回 Promise<boolean>，调用方负责 Toast 与手动复制提示。
-   */
-  function copyText(text) {
-    var value = String(text || '');
-    if (!value) {
-      return Promise.resolve(false);
-    }
-
-    var clipboard = global.navigator && global.navigator.clipboard;
-    if (clipboard && typeof clipboard.writeText === 'function' && global.isSecureContext) {
-      return clipboard.writeText(value).then(
-        function () {
-          return true;
-        },
-        function () {
-          return copyWithExecCommand(value);
-        }
-      );
-    }
-
-    return Promise.resolve(copyWithExecCommand(value));
-  }
-
-  /** 选中元素文本，便于用户手动长按复制（复制失败时的兜底） */
-  function selectElementText(node) {
-    if (!node) {
-      return false;
-    }
-    try {
-      var selection = global.getSelection();
-      if (!selection) {
-        return false;
-      }
-      var range = global.document.createRange();
-      range.selectNodeContents(node);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      return true;
-    } catch (error) {
-      return false;
-    }
-  }
-
-  /* ------------------------------------------------------------------------
      页面 Meta / SEO
      ------------------------------------------------------------------------ */
 
@@ -268,8 +196,6 @@
     formatDate: formatDate,
     truncate: truncate,
     debounce: debounce,
-    copyText: copyText,
-    selectElementText: selectElementText,
     setPageMeta: setPageMeta,
     scrollToTop: scrollToTop
   };

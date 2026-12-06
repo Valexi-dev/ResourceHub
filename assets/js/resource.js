@@ -39,7 +39,6 @@
   var container = null;
   var stickyObserver = null;
   var viewState = { query: '', category: 'all' };
-  var copyTimer = null;
 
   function init(root) {
     container = root;
@@ -469,27 +468,6 @@
     return grid;
   }
 
-  function handleCopyPassword(resource, codeNode, button) {
-    utils.copyText(resource.download.password).then(function (ok) {
-      if (ok) {
-        showToast('提取码已复制：' + resource.download.password, 'success');
-        button.textContent = '已复制';
-        button.classList.add('is-done');
-        if (copyTimer) {
-          global.clearTimeout(copyTimer);
-        }
-        copyTimer = global.setTimeout(function () {
-          button.textContent = '复制';
-          button.classList.remove('is-done');
-        }, 2200);
-        return;
-      }
-
-      utils.selectElementText(codeNode);
-      showToast('复制失败，提取码已选中，请长按或右键手动复制', 'error');
-    });
-  }
-
   function getDownloadLinks(resource) {
     return DOWNLOAD_PLATFORMS.map(function (platform) {
       var url = utils.toHttpUrl(resource.download.links[platform.key]);
@@ -526,32 +504,6 @@
     if (resource.download.instructions) {
       panel.appendChild(
         el('p', { class: 'download__instructions', text: resource.download.instructions })
-      );
-    }
-
-    var baiduLink = downloadLinks.filter(function (link) {
-      return link.key === 'baidu';
-    })[0];
-    if (baiduLink && resource.download.password) {
-      var codeNode = el('code', { class: 'code', text: resource.download.password });
-      var copyButton = el(
-        'button',
-        {
-          class: 'copy-btn',
-          type: 'button',
-          attrs: { 'aria-label': '复制提取码 ' + resource.download.password }
-        },
-        '复制'
-      );
-      copyButton.addEventListener('click', function () {
-        handleCopyPassword(resource, codeNode, copyButton);
-      });
-
-      panel.appendChild(
-        el('div', { class: 'code-row' }, [
-          el('span', { class: 'code-row__label', text: '提取码' }),
-          el('div', { class: 'code-row__value' }, [codeNode, copyButton])
-        ])
       );
     }
 
@@ -592,13 +544,7 @@
       });
       panel.appendChild(el('div', { class: 'download__links' }, linkCells));
       panel.appendChild(
-        el('p', {
-          class: 'hint download__hint',
-          text:
-            baiduLink && resource.download.password
-              ? '网盘链接将在新标签页打开；百度网盘请先复制上方提取码。'
-              : '网盘链接将在新标签页打开。'
-        })
+        el('p', { class: 'hint download__hint', text: '网盘链接将在新标签页打开。' })
       );
     } else {
       panel.appendChild(
@@ -647,11 +593,7 @@
         el('span', { class: 'sticky-download__label', text: '下载 ' + resource.name }),
         el('span', {
           class: 'sticky-download__sub',
-          text:
-            downloadLink.name +
-            (downloadLink.key === 'baidu' && resource.download.password
-              ? ' · 提取码 ' + resource.download.password
-              : '')
+          text: downloadLink.name
         })
       ]),
       el(
