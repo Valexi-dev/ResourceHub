@@ -240,7 +240,6 @@
       resource.id,
       resource.category,
       resource.description,
-      resource.download.platform,
       DOWNLOAD_PLATFORMS.filter(function (platform) {
         return resource.download.links[platform.key];
       })

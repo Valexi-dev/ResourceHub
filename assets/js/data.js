@@ -11,7 +11,6 @@
   var DATA_PATH = 'data/resources.json';
   var ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
   var DEFAULT_CATEGORY = '未分类';
-  var DEFAULT_DOWNLOAD_PLATFORM = '外部网盘';
   var DOWNLOAD_LINK_KEYS = ['xunlei', 'quark', 'uc', 'baidu'];
 
   var cache = null;
@@ -87,9 +86,6 @@
     DOWNLOAD_LINK_KEYS.forEach(function (key) {
       downloadLinks[key] = toText(downloadLinksRaw[key], 1000);
     });
-    if (!downloadLinks.baidu) {
-      downloadLinks.baidu = toText(downloadRaw.url, 1000);
-    }
 
     return {
       id: id,
@@ -103,8 +99,6 @@
       fileSize: toText(raw.fileSize, 40),
       description: toText(raw.description, 3000) || '这个资源暂时还没有填写介绍。',
       download: {
-        platform: toText(downloadRaw.platform, 60) || DEFAULT_DOWNLOAD_PLATFORM,
-        url: toText(downloadRaw.url, 1000),
         links: downloadLinks,
         password: toText(downloadRaw.password, 40),
         instructions: toText(downloadRaw.instructions, 600)
