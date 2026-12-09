@@ -121,15 +121,17 @@
       "description": "性转黄油",
       "download": {
         "links": {
-          "xunlei": "",
-          "quark": "",
-          "uc": "",
+          "xunlei": "https://pan.xunlei.com/s/VP8Q6f4PNUEcohIRFLGI2T6uA1?pwd=ct6r",
+          "quark": "https://pan.quark.cn/s/854fadef1529",
+          "uc": "https://drive.uc.cn/s/b6936d9257bb4?public=1",
           "baidu": "https://pan.baidu.com/s/1v5-AAc-e150lymdfMNRTCg?pwd=zv1d"
         },
         "instructions": "前往百度网盘转存下载。"
       },
       "changelog": [],
-      "notes": [],
+      "notes": [
+        "下载完后，将后缀从 .bilibili 改为 .rar 解压即可"
+      ],
       "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
     },
     {
