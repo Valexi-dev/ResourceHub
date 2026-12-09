@@ -72,10 +72,10 @@
     white-space: nowrap;
   }
 
-  .sticky-download .btn {
+  .sticky-download .download-link {
     flex: none;
     min-height: 46px;
-    padding: 0 22px;
+    padding: 0 14px;
   }
 }
 

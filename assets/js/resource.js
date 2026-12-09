@@ -599,14 +599,31 @@
       el(
         'a',
         {
-          class: 'btn btn--primary',
+          class: 'download-link ' + downloadLink.className,
           attrs: {
             href: downloadLink.url,
             target: '_blank',
-            rel: 'noopener noreferrer'
+            rel: 'noopener noreferrer',
+            'aria-label':
+              '前往' +
+              downloadLink.name +
+              '下载，将在新标签页打开 ' +
+              downloadLink.hostname
           }
         },
-        '前往下载'
+        [
+          el('img', {
+            class: 'download-link__logo',
+            attrs: {
+              src: downloadLink.icon,
+              alt: '',
+              width: '20',
+              height: '20',
+              'aria-hidden': 'true'
+            }
+          }),
+          el('span', { text: downloadLink.name })
+        ]
       )
     );
 
@@ -715,9 +732,12 @@
       actions
     ]);
 
-    if (downloadLinks.length) {
+    var baiduDownloadLink = downloadLinks.filter(function (downloadLink) {
+      return downloadLink.key === 'baidu';
+    })[0];
+    if (baiduDownloadLink) {
       var stickyTarget = downloadPanel.querySelector('.download__links') || downloadPanel;
-      article.appendChild(createStickyBar(resource, downloadLinks[0], stickyTarget));
+      article.appendChild(createStickyBar(resource, baiduDownloadLink, stickyTarget));
     }
 
     mount(article);
