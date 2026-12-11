@@ -85,27 +85,27 @@
     },
     {
       "id": "A004",
-      "name": "Empty Box dlsite版1.0.1",
+      "name": "Empty Box dlsite版1.0.3",
       "category": "游戏",
       "cover": "assets/images/emptybox_dl1.0.1.webp",
       "version": "1.0.1",
       "updateTime": "2026-12-01",
       "platform": "Win",
       "language": "中文",
-      "description": "dl 1.0.1版，没有最新剧情，但有肉剧情，只支持Win系统",
+      "description": "dl 1.0.3版，有最新剧情，有肉剧情，只支持Win系统",
       "download": {
         "links": {
           "xunlei": "",
-          "quark": "",
-          "uc": "",
+          "quark": "https://pan.quark.cn/s/bedfa70570bd",
+          "uc": "https://drive.uc.cn/s/98279b97c7b94?public=1",
           "baidu": "https://pan.baidu.com/s/1pgfhFS0eM5MKMrR06Ojgpg?pwd=hudr"
         },
         "instructions": "前往百度网盘转存下载。"
       },
       "changelog": [],
       "notes": [
-        "此为dl1.0.1，没有itch最新版的剧情",
-        "但有dl版专属肉剧情"
+        "此为dl1.0.3",
+        "有dl版专属肉剧情"
       ],
       "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
     },
@@ -178,6 +178,31 @@
       },
       "changelog": [],
       "notes": [],
+      "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
+    },
+    {
+      "id": "A007",
+      "name": "大逆转裁判编年史 中文/高清/高音质/特典内容 补丁",
+      "category": "游戏补丁",
+      "cover": "assets/images/逆转裁判.webp",
+      "version": "最新",
+      "updateTime": "2026-12-11",
+      "platform": "Win",
+      "language": "中文",
+      "description": "大逆转编年史全套补丁",
+      "download": {
+        "links": {
+          "xunlei": "",
+          "quark": "https://pan.quark.cn/s/05da9c4a8892",
+          "uc": "https://drive.uc.cn/s/129faac1dd5d4?public=1",
+          "baidu": "https://pan.baidu.com/s/1Mc5ksQdNvxGJpMMPgf3csg?pwd=dgd9"
+        },
+        "instructions": "前往百度网盘转存下载。"
+      },
+      "changelog": [],
+      "notes": [
+        "若不会安装，请移步b站视频教程："
+      ],
       "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
     }
   ]
