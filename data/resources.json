@@ -241,8 +241,31 @@
       "description": "时之笛移植",
       "download": {
         "links": {
-          "xunlei": "https://pan.xunlei.com/s/VP9DTnr0hVrGARGi2-vS1q1FA1?pwd=cj8v#",
+          "xunlei": "",
           "quark": "https://pan.quark.cn/s/acd7ccb56eec",
+          "uc": "",
+          "baidu": ""
+        },
+        "instructions": "前往百度网盘转存下载。"
+      },
+      "changelog": [],
+      "notes": [],
+      "disclaimer": "请遵守相关法律法规及资源平台使用规则。"
+    },
+    {
+      "id": "A010",
+      "name": "Couple game",
+      "category": "游戏",
+      "cover": "assets/images/couple_game.webp",
+      "version": "未知",
+      "updateTime": "2026-12-19",
+      "platform": "安卓",
+      "language": "中文",
+      "description": "情侣双人小游戏",
+      "download": {
+        "links": {
+          "xunlei": "https://pan.xunlei.com/s/VP9DTnr0hVrGARGi2-vS1q1FA1?pwd=cj8v#",
+          "quark": "https://pan.quark.cn/s/e536f6d7a578",
           "uc": "https://drive.uc.cn/s/42616b09fd094?public=1",
           "baidu": "https://pan.baidu.com/s/1LCfbGUFvTfgNIhQxZrZVBQ?pwd=w55c"
         },
